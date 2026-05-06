@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: auto-doc-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/autodoc}
+    username: ${SPRING_DATASOURCE_USERNAME:autodoc_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:autodoc_pass}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 20000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          batch_size: 50
+        order_inserts: true
+        order_updates: true
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  level:
+    root: INFO
+    com.autodoc: DEBUG
+
+# Ollama LLM Configuration
+ollama:
+  base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+  model: ${OLLAMA_MODEL:mistral}
+  temperature: ${OLLAMA_TEMPERATURE:0.7}
+  max-tokens: ${OLLAMA_MAX_TOKENS:4096}
+  top-p: ${OLLAMA_TOP_P:0.9}
+  repeat-penalty: ${OLLAMA_REPEAT_PENALTY:1.0}
+  request-timeout: ${OLLAMA_REQUEST_TIMEOUT:120}
+  cache-enabled: ${OLLAMA_CACHE_ENABLED:true}
+  cache-ttl-minutes: ${OLLAMA_CACHE_TTL_MINUTES:60}
+  max-retries: ${OLLAMA_MAX_RETRIES:3}
+  retry-delay-ms: ${OLLAMA_RETRY_DELAY_MS:500}
